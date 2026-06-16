@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+<title>Checkout Seguro — Floracy Perfumes</title>
+<link rel="shortcut icon" href="https://king-assets.yampi.me/dooki/68f91fc843d3c/68f91fc843d44.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#34B2FE;
+  --green:#0fb930;
+  --green-dark:#0a8415;
+  --gray-bg:#F4F6F8;
+  --gray-text:#666666;
+  --border:#e9e9e9;
+  --font:Rubik,sans-serif;
+  --radius:8px;
+  --radius-btn:30px;
+}
+html,body{font-family:var(--font);font-size:14px;color:#333;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* Urgency bar */
+#ub{background:#34B2FE;color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#ub .ub-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+#ub .ub-sub{font-size:12px;opacity:.92;font-weight:400}
+
+/* Header */
+header{background:var(--gray-bg);border-bottom:1px solid #dde0e4}
+.h-inner{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
+.h-logo img{height:34px;object-fit:contain}
+.h-secure{display:flex;align-items:center;gap:5px;color:#898792;font-size:12px}
+
+/* Progress steps */
+.steps-bar{background:#fff;border-bottom:1px solid var(--border)}
+.steps-inner{max-width:960px;margin:0 auto;padding:10px 20px}
+.steps{display:flex;align-items:center}
+.step-item{display:flex;align-items:center;gap:6px}
+.step-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;border:2px solid var(--border);color:#aaa;background:#fafafa;flex-shrink:0;transition:.25s}
+.step-lbl{font-size:12px;font-weight:500;color:#aaa;white-space:nowrap;transition:.25s}
+.step-line{flex:1;height:2px;background:var(--border);margin:0 6px;min-width:20px;transition:.25s}
+.step-item.active .step-num{background:var(--blue);border-color:var(--blue);color:#fff}
+.step-item.active .step-lbl{color:var(--blue);font-weight:600}
+.step-item.done .step-num{background:var(--green);border-color:var(--green);color:#fff}
+.step-item.done .step-lbl{color:var(--green)}
+.step-line.done{background:var(--green)}
+
+/* Layout */
+.wrap{max-width:960px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+@media(max-width:768px){.wrap{grid-template-columns:1fr;padding:14px;gap:8px}.summary-col{order:-1}.summary-col .card{margin-bottom:4px}}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden}
+.card-head{padding:13px 18px;background:#fafafa;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.card-head .ico{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue) 0%,#1890ff 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.card-head h3{font-size:14px;font-weight:600;color:#444}
+.card-body{padding:18px}
+
+/* Form */
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fg label{font-size:12px;font-weight:600;color:#555}
+.fg label .hint{font-size:11px;font-weight:400;color:#74c8ff}
+.fg input,.fg select{padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font:14px/1 var(--font);color:#333;background:#fff;outline:none;transition:border-color .2s;width:100%}
+.fg input:focus,.fg select:focus{border-color:var(--blue)}
+.fg .sub{font-size:11px;color:#aaa;margin-top:2px}
+.fg .sub.blue{color:var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media(max-width:480px){.row2,.row3{grid-template-columns:1fr}}
+
+/* Notice */
+.note{border:1px solid;border-radius:6px;padding:9px 12px;font-size:12px;line-height:1.5;margin-bottom:12px}
+.note.blue{border-color:#74c8ff;color:#0070c0;background:#f0faff}
+.note.green{border-color:#5cdb5c;color:#1a6e1a;background:#f4fff4}
+.note.pix{border-color:var(--blue);color:#005aad;background:#f0faff}
+
+/* CTA */
+.btn-cta{display:block;width:100%;padding:15px;background:var(--green);color:#fff;border:none;border-radius:var(--radius-btn);font:700 16px/1 var(--font);cursor:pointer;text-align:center;transition:background .2s;letter-spacing:.3px}
+.btn-cta:hover{background:#0da829}
+.btn-cta:disabled{opacity:.6;cursor:not-allowed}
+.btn-cta .spin{display:inline-block;width:15px;height:15px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:roto .65s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes roto{to{transform:rotate(360deg)}}
+
+/* Payment option */
+.pay-opt{border:2px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:8px;transition:border-color .2s}
+.pay-opt.active{border-color:var(--blue);background:#f0faff}
+.pay-opt input[type=radio]{accent-color:var(--blue);flex-shrink:0}
+.pay-opt-info{flex:1;display:flex;align-items:center;gap:8px}
+.pay-opt-info img{width:40px;height:24px;object-fit:contain}
+.pay-opt-name{font-size:14px;font-weight:500}
+.pay-badge{background:var(--green);color:#fff;font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}
+
+/* PIX panel */
+#pix-result{margin-top:16px;display:none}
+.pix-amt{text-align:center;margin-bottom:14px}
+.pix-amt .lbl{font-size:12px;color:#999;margin-bottom:3px}
+.pix-amt .val{font-size:32px;font-weight:800;color:var(--blue)}
+.pix-sbadge{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:12px}
+.pix-sbadge.pending{background:#fff3cd;color:#7a5e00;border:1px solid #ffc107}
+.pix-sbadge.paid{background:#d1fae5;color:#064e3b;border:1px solid #34d399}
+.pix-sbadge.expired{background:#fee2e2;color:#7f1d1d;border:1px solid #f87171}
+.pix-sbadge .dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:blink 1.3s ease-in-out infinite}
+.pix-sbadge.paid .dot,.pix-sbadge.expired .dot{animation:none}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.pix-timer{text-align:center;color:#e74c3c;font-weight:700;font-size:13px;margin-bottom:10px}
+.pix-qr{display:flex;justify-content:center;margin-bottom:14px}
+.pix-qr img{width:180px;height:180px;border-radius:8px;border:1px solid var(--border)}
+.pix-qr-ph{width:180px;height:180px;border-radius:8px;background:#f4f4f4;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb}
+.pix-code-lbl{font-size:11px;color:#999;font-weight:600;margin-bottom:4px}
+.pix-code{background:#f7f3ff;border:1px solid #d6c9f0;border-radius:6px;padding:10px;font-size:11px;font-family:monospace;word-break:break-all;color:#444;min-height:36px;margin-bottom:12px}
+.btn-pix-copy{width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:var(--radius-btn);font:700 14px/1 var(--font);cursor:pointer;margin-bottom:8px;transition:background .2s}
+.btn-pix-copy:hover{background:#1a8fff}
+.btn-pix-copy.cp{background:var(--green)}
+.btn-pix-retry{width:100%;padding:12px;background:#e74c3c;color:#fff;border:none;border-radius:var(--radius-btn);font:700 14px/1 var(--font);cursor:pointer;display:none;margin-bottom:8px}
+.pix-howto{background:#f9fafb;border-radius:6px;padding:12px;font-size:12px;color:#555;line-height:1.9}
+.pix-howto strong{color:var(--blue)}
+.pix-lock{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.pix-lock span{font-size:11px;color:#999;display:flex;align-items:center;gap:4px}
+
+/* Summary */
+.summ-item{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.summ-item img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0}
+.summ-item-info{flex:1}
+.summ-item-name{font-size:13px;font-weight:600;color:#333;line-height:1.3}
+.summ-item-qty{font-size:11px;color:#999;margin-top:3px}
+.summ-item-price{font-size:15px;font-weight:700;white-space:nowrap}
+hr.div{border:none;border-top:1px solid var(--border);margin:10px 0}
+.summ-row{display:flex;justify-content:space-between;font-size:13px;color:var(--gray-text);margin-bottom:6px}
+.summ-row.total{font-size:16px;font-weight:700;color:#222;margin-top:8px}
+.summ-row .old{text-decoration:line-through;color:#ccc;font-size:12px}
+.summ-row .eco{color:var(--green-dark);font-weight:600}
+.free{color:var(--green);font-weight:600}
+.disc-tag{display:inline-flex;align-items:center;gap:5px;background:var(--green-dark);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-top:6px}
+.scarcity{background:linear-gradient(90deg,var(--blue),#1a8fff);color:#fff;text-align:center;padding:8px 14px;font-size:12px;font-weight:600;border-radius:6px;margin-bottom:14px}
+.guarantee{background:#f4fff4;border:1px solid #b2f0b2;border-radius:6px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start;margin-top:12px}
+.guarantee i{color:var(--green);margin-top:2px;flex-shrink:0}
+.guarantee-text strong{font-size:12px;color:#1a6e1a;display:block;margin-bottom:2px}
+.guarantee-text span{font-size:11px;color:#555}
+.pay-logos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.pay-logos img{height:20px;opacity:.75}
+
+/* Footer */
+footer{background:var(--gray-bg);border-top:1px solid var(--border);padding:20px;margin-top:40px}
+.foot-inner{max-width:960px;margin:0 auto;text-align:center}
+.foot-pays{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+.foot-pays img{height:24px;opacity:.65}
+.foot-info{font-size:11px;color:#999;line-height:1.8}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="h-inner">
+    <div class="h-logo">
+      <img src="https://king-assets.yampi.me/dooki/6a1005d5b76b4/6a1005d5b76b5.png" alt="Floracy Perfumes"/>
+    </div>
+    <div class="h-secure">
+      <svg width="13" height="16" viewBox="0 0 13 16" fill="#898792"><path d="M6.5 0L0 2.3V7.3c0 4.1 2.8 7.9 6.5 8.8C10.2 15.2 13 11.4 13 7.3V2.3L6.5 0zm-.9 9.6L3 7l1-1 1.6 1.6L9 4l1 1-4.4 4.6z"/></svg>
+      <span>Compra 100% Segura</span>
+    </div>
+  </div>
+</header>
+
+<!-- Urgency bar -->
+<div id="ub">
+  <div class="ub-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2ecc40;flex-shrink:0"><i class="fa fa-check" style="color:#fff;font-size:10px;line-height:1"></i></span> Esta compra possui <strong>garantia</strong></div>
+  <div class="ub-sub">O <strong>Mercado Pago</strong> garante a <strong>entrega do pedido</strong> ou <strong>Reembolso total</strong> do valor pago.</div>
+</div>
+
+<!-- Steps -->
+<div class="steps-bar">
+  <div class="steps-inner">
+    <div class="steps">
+      <div class="step-item active" id="si1">
+        <div class="step-num" id="sn1">1</div>
+        <div class="step-lbl">Informações</div>
+      </div>
+      <div class="step-line" id="sl1"></div>
+      <div class="step-item" id="si2">
+        <div class="step-num" id="sn2">2</div>
+        <div class="step-lbl">Entrega</div>
+      </div>
+      <div class="step-line" id="sl2"></div>
+      <div class="step-item" id="si3">
+        <div class="step-num" id="sn3">3</div>
+        <div class="step-lbl">Pagamento</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="wrap">
+
+  <!-- LEFT: steps -->
+  <div>
+
+    <!-- Step 1 -->
+    <div id="s1">
+      <div class="card">
+        <div class="card-head">
+          <div class="ico"><i class="fa fa-user"></i></div>
+          <h3>Informações Pessoais</h3>
+        </div>
+        <div class="card-body">
+          <div class="note blue"><i class="fa fa-envelope-o"></i> Você receberá o <strong>código de rastreio</strong> no e-mail informado</div>
+          <div class="fg">
+            <label for="fe">E-mail <span class="hint">(Informações e rastreio)</span></label>
+            <input id="fe" type="email" placeholder="seuemail@email.com" autocomplete="email"/>
+          </div>
+          <div class="row2">
+            <div class="fg">
+              <label for="fn">Nome completo</label>
+              <input id="fn" type="text" placeholder="Seu nome completo" autocomplete="name"/>
+            </div>
+            <div class="fg">
+              <label for="fc">CPF <span class="hint">(correspondente ao nome)</span></label>
+              <input id="fc" type="text" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" autocomplete="off"/>
+            </div>
+          </div>
+          <div class="fg">
+            <label for="fp">WhatsApp / Telefone</label>
+            <input id="fp" type="text" placeholder="(00) 00000-0000" maxlength="15" inputmode="tel" autocomplete="tel"/>
+            <span class="sub">Atualizações sobre o envio serão enviadas aqui</span>
+          </div>
+          <button class="btn-cta" onclick="go2()">Continuar &nbsp;<i class="fa fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="s2" style="display:none">
+      <div class="card">
+        <div class="card-head">
+          <div class="ico"><i class="fa fa-home"></i></div>
+          <h3>Endereço de Entrega</h3>
+        </div>
+        <div class="card-body">
+          <div class="note green"><i class="fa fa-info-circle"></i> Certifique-se de preencher corretamente — não é possível alterar após o envio.</div>
+          <div class="fg">
+            <label for="fcep">CEP</label>
+            <input id="fcep" type="text" placeholder="00000-000" maxlength="9" inputmode="numeric"/>
+            <span class="sub blue" id="ceph"></span>
+          </div>
+          <div class="fg">
+            <label for="fst">Rua / Avenida</label>
+            <input id="fst" type="text" placeholder="Nome da rua" autocomplete="street-address"/>
+          </div>
+          <div class="row2">
+            <div class="fg">
+              <label for="fno">Número</label>
+              <input id="fno" type="text" placeholder="Ex: 101"/>
+            </div>
+            <div class="fg">
+              <label for="fco">Complemento</label>
+              <input id="fco" type="text" placeholder="Apto, Casa..."/>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="fg">
+              <label for="fne">Bairro</label>
+              <input id="fne" type="text" placeholder="Bairro"/>
+            </div>
+            <div class="fg">
+              <label for="fci">Cidade</label>
+              <input id="fci" type="text" placeholder="Cidade"/>
+            </div>
+          </div>
+          <div class="fg">
+            <label for="fuf">Estado</label>
+            <select id="fuf">
+              <option value="">Selecione o estado...</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+              <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+              <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+              <option selected>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </div>
+          <div class="note green"><i class="fa fa-truck"></i> <strong>Envio rápido imediato!</strong> Correios · 3 a 7 dias úteis · Rastreamento incluso</div>
+          <button class="btn-cta" onclick="go3()">Continuar para Pagamento &nbsp;<i class="fa fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="s3" style="display:none">
+      <div class="card">
+        <div class="card-head">
+          <div class="ico"><i class="fa fa-credit-card"></i></div>
+          <h3>Forma de Pagamento</h3>
+        </div>
+        <div class="card-body">
+          <div class="note pix"><i class="fa fa-exclamation-circle"></i> IMPORTANTE: O código PIX é válido por <strong>30 minutos</strong> após ser gerado. Faça o pagamento a tempo para garantir seus produtos.</div>
+
+          <div class="pay-opt active">
+            <input type="radio" name="pay" checked/>
+            <div class="pay-opt-info">
+              <img src="images/icon-pix.png" alt="PIX" style="width:36px;height:22px;object-fit:contain"/>
+              <span class="pay-opt-name">PIX</span>
+            </div>
+            <span class="pay-badge">Aprovação imediata</span>
+          </div>
+
+          <!-- PIX result injected here -->
+          <div id="pix-result">
+            <div class="pix-amt">
+              <div class="lbl">Valor total a pagar</div>
+              <div class="val" id="pr-val">R$ 0,00</div>
+            </div>
+            <div class="pix-sbadge pending" id="pr-badge">
+              <span class="dot"></span> Aguardando pagamento
+            </div>
+            <div class="pix-timer" id="pr-timer"></div>
+            <div class="pix-qr" id="pr-qr">
+              <div class="pix-qr-ph">Gerando QR Code...</div>
+            </div>
+            <div class="pix-code-lbl">CÓDIGO PIX — COPIA E COLA</div>
+            <div class="pix-code" id="pr-code">Gerando código PIX...</div>
+            <button class="btn-pix-copy" id="pr-btn-copy" onclick="copiar()">📋 Copiar código PIX</button>
+            <button class="btn-pix-retry" id="pr-btn-retry" onclick="retry()">↻ Gerar novo PIX</button>
+            <div class="pix-howto">
+              <strong>Como pagar:</strong><br/>
+              1. Abra o aplicativo do seu banco<br/>
+              2. Vá em <strong>PIX → Copia e Cola</strong> ou escaneie o QR Code<br/>
+              3. Cole o código e confirme o pagamento<br/>
+              4. A confirmação é automática e instantânea
+            </div>
+            <div class="pix-lock">
+              <span><i class="fa fa-lock" style="color:var(--blue)"></i> Criptografado</span>
+              <span><i class="fa fa-shield" style="color:var(--green)"></i> 100% Seguro</span>
+              <span><i class="fa fa-bolt" style="color:#f39c12"></i> Instantâneo</span>
+            </div>
+          </div>
+
+          <div id="pr-btn-wrap" style="margin-top:16px">
+            <button class="btn-cta" id="pr-btn-fin" onclick="finalizar()">
+              <i class="fa fa-lock"></i>&nbsp; Finalizar Pedido com PIX
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /left -->
+
+  <!-- RIGHT: summary -->
+  <div class="summary-col">
+    <div class="card" style="position:sticky;top:16px">
+      <div class="card-head summ-toggle" id="summ-toggle" onclick="toggleSummary()" style="cursor:pointer;justify-content:space-between;padding:14px 18px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:13px;font-weight:700;color:#333;">RESUMO</span>
+          <span style="font-size:12px;background:#eee;border-radius:20px;padding:1px 7px;font-weight:600;color:#555;"id="summ-qty-badge">1</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:14px;font-weight:700;color:var(--green-dark);" id="summ-head-price">R$ 179,90</span>
+          <svg id="summ-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.25s;"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="card-body" id="summ-body" style="display:none;">
+        <div class="scarcity"><i class="fa fa-fire"></i>&nbsp; Alta demanda — estoque limitado!</div>
+        <div class="summ-item">
+          <img id="si-img" src="images/floracy4_130x.png" alt="Produto" onerror="this.src='https://king-assets.yampi.me/dooki/68f91fc843d3c/68f91fc843d44.png'"/>
+          <div class="summ-item-info">
+            <div class="summ-item-name" id="si-name">Floracy Perfumes</div>
+            <div class="summ-item-qty">Quantidade: 1</div>
+          </div>
+          <div class="summ-item-price" id="si-price">R$ 179,90</div>
+        </div>
+        <hr class="div"/>
+        <div class="summ-row"><span>Subtotal</span><span id="si-sub">R$ 179,90</span></div>
+        <div class="summ-row">
+          <span>De: <span class="old" id="si-old">R$ 359,80</span></span>
+          <span class="eco">Economize 50%</span>
+        </div>
+        <div class="summ-row"><span>Frete</span><span class="free">GRÁTIS</span></div>
+        <hr class="div"/>
+        <div class="summ-row total"><span>Total</span><span id="si-total">R$ 179,90</span></div>
+        <div><span class="disc-tag"><i class="fa fa-tag"></i> 50% OFF aplicado</span></div>
+        <div class="pay-logos">
+          <img src="https://icons.yampi.me/svg/card-visa.svg" alt="Visa"/>
+          <img src="https://icons.yampi.me/svg/card-mastercard.svg" alt="Mastercard"/>
+          <img src="https://icons.yampi.me/svg/card-elo.svg" alt="Elo"/>
+          <img src="images/icon-pix.png" alt="PIX" style="width:36px;height:22px;object-fit:contain"/>
+          <img src="https://icons.yampi.me/svg/card-amex.svg" alt="Amex"/>
+          <img src="https://icons.yampi.me/svg/card-hiper.svg" alt="Hiper"/>
+        </div>
+        <div class="guarantee">
+          <i class="fa fa-shield"></i>
+          <div class="guarantee-text">
+            <strong>Compra Garantida</strong>
+            <span>Se não receber, devolvemos 100% do valor. Garantia de satisfação de 7 dias.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- ===== REVIEWS SECTION ===== -->
+<style>
+.reviews-section{background:#fff;padding:28px 0;font-family:'Poppins',sans-serif}
+.reviews-container{max-width:600px;margin:0 auto;padding:0 16px}
+.reviews-title{font-size:16px;font-weight:700;color:#222;margin-bottom:4px}
+.reviews-subtitle{font-size:12px;color:#888;margin-bottom:18px}
+.rl-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #f0f0f0}
+.rl-item:last-child{border-bottom:none}
+.rl-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid #eee}
+.rl-body{flex:1}
+.rl-name{font-weight:700;font-size:14px;color:#111;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.rl-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#1877f2;flex-shrink:0}
+.rl-badge svg{display:block}
+.rl-text{font-size:13px;color:#444;line-height:1.6}
+</style>
+<section class="reviews-section">
+<div class="reviews-container">
+<h2 class="reviews-title">Opiniões dos Clientes</h2>
+<p class="reviews-subtitle"><span style="color:#f5c518;font-size:14px;">★★★★★</span> <strong style="color:#222;">4.9</strong> · 526 avaliações verificadas</p>
+
+<div class="rl-item">
+  <img class="rl-avatar" src="images/reviews/av7.webp" alt="Maria Odete"/>
+  <div class="rl-body">
+    <div class="rl-name">Maria Odete <span class="rl-badge"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="rl-text">a fixação é excelente , chegou muito rápido aqui em Belém , muito obrigada floracy ,os árabes são realmente incríveis!!</div>
+  </div>
+</div>
+
+<div class="rl-item">
+  <img class="rl-avatar" src="images/reviews/av8.webp" alt="Paulo Lemos"/>
+  <div class="rl-body">
+    <div class="rl-name">Paulo Lemos <span class="rl-badge"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="rl-text">Comprei para minha esposa esse kit , loja está de parabéns , tanto pela oferta quanto pela transparência e qualidade , ganharam mais um cliente.</div>
+  </div>
+</div>
+
+<div class="rl-item">
+  <img class="rl-avatar" src="images/reviews/av9.webp" alt="Priscila Albuquerque"/>
+  <div class="rl-body">
+    <div class="rl-name">Priscila Albuquerque <span class="rl-badge"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="rl-text">Meninas , simplesmente incrível o cheiro desses perfumes , é outro nível , quanto a loja não tenho o que falar , enviaram código de rastreio certinho no whatsapp e email , chegou bem rápido em 6 dias</div>
+  </div>
+</div>
+
+<div class="rl-item">
+  <img class="rl-avatar" src="images/reviews/av10.webp" alt="Edna Lima"/>
+  <div class="rl-body">
+    <div class="rl-name">Edna Lima <span class="rl-badge"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="rl-text">chegou dentro do prazo e bem embalado , quanto aos perfumes foi o melhor investimento da minha vida perfumes originais e incríveis , uma sensação única !! obrigada floracy !!!</div>
+  </div>
+</div>
+
+<div class="rl-item">
+  <img class="rl-avatar" src="images/reviews/av1.jpg" alt="Camila Souza"/>
+  <div class="rl-body">
+    <div class="rl-name">Camila Souza <span class="rl-badge"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="rl-text">Que descoberta maravilhosa! O Fakhar Lattafa é meu favorito, cheiro marcante, deixa rastro e todo mundo pergunta qual é o perfume. Entrega super rápida e embalagem linda 😍</div>
+  </div>
+</div>
+
+<div class="rl-item">
+  <img class="rl-avatar" src="images/reviews/av2.jpg" alt="Rodrigo Ferreira"/>
+  <div class="rl-body">
+    <div class="rl-name">Rodrigo Ferreira <span class="rl-badge"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="rl-text">Recebi em 3 dias e a embalagem estava impecável. O Royal Amber é um cheiro único, oriental e sofisticado. Nunca imaginei ter perfumes de Dubai por esse preço. Sensacional!</div>
+  </div>
+</div>
+
+</div>
+</section>
+<!-- ===== FIM REVIEWS ===== -->
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-pays">
+      <img src="https://icons.yampi.me/svg/card-amex.svg" alt="amex"/>
+      <img src="https://icons.yampi.me/svg/card-visa.svg" alt="visa"/>
+      <img src="https://icons.yampi.me/svg/card-mastercard.svg" alt="mastercard"/>
+      <img src="https://icons.yampi.me/svg/card-elo.svg" alt="elo"/>
+      <img src="https://icons.yampi.me/svg/card-pix.svg" alt="pix"/>
+      <img src="https://icons.yampi.me/svg/card-diners.svg" alt="diners"/>
+      <img src="https://icons.yampi.me/svg/card-hiper.svg" alt="hiper"/>
+    </div>
+    <div class="foot-info">
+      <div><strong>© 2026 FLORACY PERFUMES</strong> · CNPJ: 15.417.018/0006-75</div>
+      <div>Av. Bartholomeu de Carlos, 901 – Jardim Flor da Montanha, Guarulhos – SP</div>
+      <div>E-mail: contato@floracyperfumes.com</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SURL = 'https://zrngvgpzcrnznrudsjss.supabase.co';
+  var SKEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpybmd2Z3B6Y3Juem5ydWRzanNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE4MTQ4MzYsImV4cCI6MjA4NzM5MDgzNn0.FzSI31IPAQYE1PTgz_ofNpEVbqng_V4uN7Hvy6drbc4';
+  var PIX_SEC = 10 * 60;
+
+  var _code = '', _txId = '', _tLeft = PIX_SEC;
+  var _tInterval = null, _pInterval = null;
+
+  // Product from URL
+  var p = new URLSearchParams(window.location.search);
+  var pName  = p.get('product') || 'Floracy Perfumes – Kit Exclusivo';
+  var pPrice = parseFloat(p.get('price') || '179.90');
+
+  function fBRL(v){ return 'R$ ' + v.toFixed(2).replace('.',','); }
+
+  // Populate summary
+  document.getElementById('si-name').textContent  = 'PROMOÇÃO COMPRE 1 LEVE 3 - Sabah Al Ward, Fakhar e Royal Amber - Queima de Estoque - 100ml Cada';
+  document.getElementById('si-price').textContent = fBRL(pPrice);
+  document.getElementById('si-sub').textContent   = fBRL(pPrice);
+  document.getElementById('si-total').textContent = fBRL(pPrice);
+  document.getElementById('si-old').textContent   = fBRL(pPrice * 2);
+  document.getElementById('pr-val').textContent   = fBRL(pPrice);
+  // sync collapsed header price
+  document.getElementById('summ-head-price').textContent = fBRL(pPrice);
+  // sync qty badge
+  var pQty = parseInt(p.get('qty') || '1');
+  document.getElementById('summ-qty-badge').textContent = pQty;
+
+  // Toggle summary
+  window.toggleSummary = function(){
+    var body = document.getElementById('summ-body');
+    var chevron = document.getElementById('summ-chevron');
+    var open = body.style.display !== 'none';
+    body.style.display = open ? 'none' : 'block';
+    chevron.style.transform = open ? '' : 'rotate(180deg)';
+  };
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  // Masks
+  document.getElementById('fc').addEventListener('input',function(e){
+    var d=e.target.value.replace(/\D/g,'');
+    e.target.value=d.slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  });
+  document.getElementById('fp').addEventListener('input',function(e){
+    var d=e.target.value.replace(/\D/g,'');
+    e.target.value=d.slice(0,11).replace(/(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');
+  });
+  document.getElementById('fcep').addEventListener('input',function(e){
+    var d=e.target.value.replace(/\D/g,'');
+    e.target.value=d.slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');
+    if(d.length===8) buscarCEP(d);
+  });
+
+  async function buscarCEP(cep){
+    var h=document.getElementById('ceph');
+    h.textContent='Buscando...';
+    try{
+      var r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');
+      var d=await r.json();
+      if(d.erro){h.textContent='CEP não encontrado.';return;}
+      document.getElementById('fst').value=d.logradouro||'';
+      document.getElementById('fne').value=d.bairro||'';
+      document.getElementById('fci').value=d.localidade||'';
+      document.getElementById('fuf').value=d.uf||'';
+      h.textContent='✓ Endereço preenchido!';
+    }catch(e){h.textContent='';}
+  }
+
+  // Step transitions
+  function showStep(n){
+    [1,2,3].forEach(function(i){
+      var el=document.getElementById('s'+i);
+      if(el) el.style.display=(i===n)?'block':'none';
+      var si=document.getElementById('si'+i);
+      var sn=document.getElementById('sn'+i);
+      var sl=document.getElementById('sl'+i);
+      si.className='step-item'+(i<n?' done':i===n?' active':'');
+      sn.innerHTML=i<n?'<i class="fa fa-check" style="font-size:11px"></i>':i;
+      if(sl) sl.className='step-line'+(i<n?' done':'');
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  window.go2=function(){
+    var name=document.getElementById('fn').value.trim();
+    var cpf=document.getElementById('fc').value.replace(/\D/g,'');
+    var email=document.getElementById('fe').value.trim();
+    if(!name){alert('Informe seu nome completo.');return;}
+    if(cpf.length!==11){alert('CPF inválido — informe os 11 dígitos.');return;}
+    if(!email||!email.includes('@')){alert('Informe um e-mail válido.');return;}
+    showStep(2);
+  };
+
+  window.go3=function(){
+    if(!document.getElementById('fno').value.trim()){alert('Informe o número do endereço.');return;}
+    showStep(3);
+  };
+
+  window.finalizar=function(){
+    var name=document.getElementById('fn').value.trim();
+    var cpf=document.getElementById('fc').value.replace(/\D/g,'');
+    var btn=document.getElementById('pr-btn-fin');
+    btn.disabled=true;
+    btn.innerHTML='<span class="spin"></span> Gerando PIX...';
+    gerarPIX(name,cpf);
+  };
+
+  async function gerarPIX(name,cpf){
+    try{
+      var resp=await fetch(SURL+'/functions/v1/bynet-pix',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+SKEY},
+        body:JSON.stringify({name:name,document:cpf,amount:pPrice})
+      });
+      var data=await resp.json();
+      if(!data.success||!data.pix_code) throw new Error(data.error||'Falha ao gerar PIX');
+      _code=data.pix_code;
+      _txId=data.transaction_id;
+      _tLeft=PIX_SEC;
+
+      document.getElementById('pr-code').textContent=_code;
+      document.getElementById('pr-qr').innerHTML='<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(_code)+'" alt="QR Code PIX"/>';
+      document.getElementById('pix-result').style.display='block';
+      document.getElementById('pr-btn-wrap').style.display='none';
+
+      tickPIX(); _tInterval=setInterval(tickPIX,1000);
+      _pInterval=setInterval(pollStatus,5000);
+
+    }catch(err){
+      var btn=document.getElementById('pr-btn-fin');
+      btn.disabled=false;
+      btn.innerHTML='<i class="fa fa-lock"></i>&nbsp; Finalizar Pedido com PIX';
+      alert('Erro: '+(err.message||'Tente novamente'));
+    }
+  }
+
+  function tickPIX(){
+    var el=document.getElementById('pr-timer');
+    if(_tLeft<=0){
+      if(el) el.textContent='';
+      clearInterval(_tInterval);
+      clearInterval(_pInterval);
+      setBadge('expired');
+      var bc=document.getElementById('pr-btn-copy');
+      if(bc) bc.style.display='none';
+      var br=document.getElementById('pr-btn-retry');
+      if(br) br.style.display='block';
+      return;
+    }
+    var m=Math.floor(_tLeft/60),s=_tLeft%60;
+    if(el) el.textContent='⏱ Expira em '+pad(m)+':'+pad(s);
+    _tLeft--;
+  }
+
+  function setBadge(state){
+    var el=document.getElementById('pr-badge');
+    if(!el) return;
+    el.className='pix-sbadge '+state;
+    if(state==='pending') el.innerHTML='<span class="dot"></span> Aguardando pagamento';
+    if(state==='paid')    el.innerHTML='<i class="fa fa-check-circle"></i> Pagamento confirmado!';
+    if(state==='expired') el.innerHTML='<i class="fa fa-exclamation-triangle"></i> PIX expirado';
+  }
+
+  async function pollStatus(){
+    if(!_txId) return;
+    try{
+      var r=await fetch(SURL+'/functions/v1/bynet-pix?transactionId='+_txId,{
+        headers:{'Authorization':'Bearer '+SKEY}
+      });
+      var d=await r.json();
+      var st=((d.status||(d.data&&d.data.status))||'').toLowerCase();
+      if(st==='paid'||st==='approved'){
+        clearInterval(_tInterval);
+        clearInterval(_pInterval);
+        setBadge('paid');
+        var te=document.getElementById('pr-timer');
+        if(te) te.textContent='';
+        var bc=document.getElementById('pr-btn-copy');
+        if(bc) bc.style.display='none';
+        setTimeout(function(){
+          alert('✅ Pagamento confirmado!\n\nObrigado pela sua compra na Floracy Perfumes!\nVocê receberá o código de rastreio no e-mail em breve.');
+        },1000);
+      }
+    }catch(e){}
+  }
+
+  window.copiar=function(){
+    if(!_code) return;
+    navigator.clipboard.writeText(_code).catch(function(){
+      var t=document.createElement('textarea');
+      t.value=_code; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); document.body.removeChild(t);
+    });
+    var btn=document.getElementById('pr-btn-copy');
+    if(!btn) return;
+    btn.textContent='✓ Código copiado!';
+    btn.classList.add('cp');
+    setTimeout(function(){btn.textContent='📋 Copiar código PIX';btn.classList.remove('cp');},3000);
+  };
+
+  window.retry=function(){
+    clearInterval(_tInterval); clearInterval(_pInterval);
+    _code=''; _txId=''; _tLeft=PIX_SEC;
+    document.getElementById('pix-result').style.display='none';
+    var bw=document.getElementById('pr-btn-wrap');
+    bw.style.display='block';
+    var btn=document.getElementById('pr-btn-fin');
+    btn.disabled=false;
+    btn.innerHTML='<i class="fa fa-lock"></i>&nbsp; Finalizar Pedido com PIX';
+    var br=document.getElementById('pr-btn-retry');
+    if(br) br.style.display='none';
+    var bc=document.getElementById('pr-btn-copy');
+    if(bc) bc.style.display='block';
+  };
+
+})();
+</script>
+</body>
+</html>
